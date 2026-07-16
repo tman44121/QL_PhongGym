@@ -1,0 +1,906 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="CHECKIN">
+    <Key>
+      <PropertyRef Name="MACHECKIN" />
+    </Key>
+    <Property Name="MACHECKIN" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MAKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="THOIGIANVAO" Type="DateTime" Precision="6" Nullable="false" />
+    <Property Name="THOIGIANRA" Type="DateTime" Precision="6" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="KHACHHANG" Relationship="Self.FK_CHECKIN_KH" FromRole="CHECKIN" ToRole="KHACHHANG" />
+  </EntityType>
+  <EntityType Name="CHITIETGIOHANG">
+    <Key>
+      <PropertyRef Name="MACHITIETGH" />
+    </Key>
+    <Property Name="MACHITIETGH" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MAKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="MASP" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="MAGOITAP" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="MALOP" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="SOLUONG" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="DONGIA" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+    <Property Name="NGAYTHEM" Type="DateTime" Precision="6" Nullable="false" />
+    <NavigationProperty Name="GOITAP" Relationship="Self.FK_GIOHANG_GOITAP" FromRole="CHITIETGIOHANG" ToRole="GOITAP" />
+    <NavigationProperty Name="LOPHOC" Relationship="Self.FK_GIOHANG_LOPHOC" FromRole="CHITIETGIOHANG" ToRole="LOPHOC" />
+    <NavigationProperty Name="SANPHAM" Relationship="Self.FK_GIOHANG_SANPHAM" FromRole="CHITIETGIOHANG" ToRole="SANPHAM" />
+  </EntityType>
+  <EntityType Name="CHITIETHOADON">
+    <Key>
+      <PropertyRef Name="MACTHD" />
+    </Key>
+    <Property Name="MACTHD" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MAHD" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="MADKGT" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="MADKPT" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="MADKLOP" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="MASP" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="SOLUONG" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="DONGIA" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+    <NavigationProperty Name="HOADON" Relationship="Self.FK_CT_HD" FromRole="CHITIETHOADON" ToRole="HOADON" />
+    <NavigationProperty Name="DANGKYGOITAP" Relationship="Self.FK_CT_HD_DKGT" FromRole="CHITIETHOADON" ToRole="DANGKYGOITAP" />
+    <NavigationProperty Name="DANGKYLOP" Relationship="Self.FK_CT_HD_DKLOP" FromRole="CHITIETHOADON" ToRole="DANGKYLOP" />
+    <NavigationProperty Name="DANGKYPT" Relationship="Self.FK_CT_HD_DKPT" FromRole="CHITIETHOADON" ToRole="DANGKYPT" />
+    <NavigationProperty Name="SANPHAM" Relationship="Self.FK_CT_SP" FromRole="CHITIETHOADON" ToRole="SANPHAM" />
+  </EntityType>
+  <EntityType Name="CHUCVU">
+    <Key>
+      <PropertyRef Name="MACHUCVU" />
+    </Key>
+    <Property Name="MACHUCVU" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TENCHUCVU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="NHANVIENs" Relationship="Self.FK_NHANVIEN_CHUCVU" FromRole="CHUCVU" ToRole="NHANVIEN" />
+  </EntityType>
+  <EntityType Name="CHUYENMON">
+    <Key>
+      <PropertyRef Name="MACM" />
+    </Key>
+    <Property Name="MACM" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TENCHUYENMON" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MOTA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="LOPHOCs" Relationship="Self.FK_LOP_CM" FromRole="CHUYENMON" ToRole="LOPHOC" />
+    <NavigationProperty Name="NHANVIENs" Relationship="Self.NHANVIENCHUYENMON" FromRole="CHUYENMON" ToRole="NHANVIEN" />
+  </EntityType>
+  <EntityType Name="DANGKYGOITAP">
+    <Key>
+      <PropertyRef Name="MADKGT" />
+    </Key>
+    <Property Name="MADKGT" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MAKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="MAGOITAP" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="NGAYDANGKY" Type="DateTime" Nullable="false" />
+    <Property Name="NGAYBATDAU" Type="DateTime" Nullable="false" />
+    <Property Name="NGAYKETTHUC" Type="DateTime" Nullable="false" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CHITIETHOADONs" Relationship="Self.FK_CT_HD_DKGT" FromRole="DANGKYGOITAP" ToRole="CHITIETHOADON" />
+    <NavigationProperty Name="GOITAP" Relationship="Self.FK_DKGT_GT" FromRole="DANGKYGOITAP" ToRole="GOITAP" />
+    <NavigationProperty Name="KHACHHANG" Relationship="Self.FK_DKGT_KH" FromRole="DANGKYGOITAP" ToRole="KHACHHANG" />
+  </EntityType>
+  <EntityType Name="DANGKYLOP">
+    <Key>
+      <PropertyRef Name="MADKLOP" />
+    </Key>
+    <Property Name="MADKLOP" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MAKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="MALOP" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="NGAYDANGKY" Type="DateTime" Nullable="false" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CHITIETHOADONs" Relationship="Self.FK_CT_HD_DKLOP" FromRole="DANGKYLOP" ToRole="CHITIETHOADON" />
+    <NavigationProperty Name="KHACHHANG" Relationship="Self.FK_DKLOP_KH" FromRole="DANGKYLOP" ToRole="KHACHHANG" />
+    <NavigationProperty Name="LOPHOC" Relationship="Self.FK_DKLOP_LOP" FromRole="DANGKYLOP" ToRole="LOPHOC" />
+  </EntityType>
+  <EntityType Name="DANGKYPT">
+    <Key>
+      <PropertyRef Name="MADKPT" />
+    </Key>
+    <Property Name="MADKPT" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MAKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="MANV" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="SOBUOI" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="GIAMOIBUOI" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+    <Property Name="NGAYDANGKY" Type="DateTime" Nullable="false" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CHITIETHOADONs" Relationship="Self.FK_CT_HD_DKPT" FromRole="DANGKYPT" ToRole="CHITIETHOADON" />
+    <NavigationProperty Name="KHACHHANG" Relationship="Self.FK_DKPT_KH" FromRole="DANGKYPT" ToRole="KHACHHANG" />
+    <NavigationProperty Name="NHANVIEN" Relationship="Self.FK_DKPT_NV" FromRole="DANGKYPT" ToRole="NHANVIEN" />
+    <NavigationProperty Name="LICHTAPPTs" Relationship="Self.FK_LICHPT_DKPT" FromRole="DANGKYPT" ToRole="LICHTAPPT" />
+  </EntityType>
+  <EntityType Name="DIACHI">
+    <Key>
+      <PropertyRef Name="MADC" />
+    </Key>
+    <Property Name="MADC" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MAKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="TINHTHANHPHO" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="QUANHUYEN" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="PHUONGXA" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DIACHICUTHE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="LADIACHIMACDINH" Type="Boolean" />
+    <Property Name="NGAYTHEM" Type="DateTime" Nullable="false" />
+    <NavigationProperty Name="KHACHHANG" Relationship="Self.FK_DIACHI_KHACHHANG" FromRole="DIACHI" ToRole="KHACHHANG" />
+  </EntityType>
+  <EntityType Name="GOITAP">
+    <Key>
+      <PropertyRef Name="MAGOITAP" />
+    </Key>
+    <Property Name="MAGOITAP" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TENGOI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="THOIHAN" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="GIA" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+    <Property Name="MOTA" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CHITIETGIOHANGs" Relationship="Self.FK_GIOHANG_GOITAP" FromRole="GOITAP" ToRole="CHITIETGIOHANG" />
+    <NavigationProperty Name="DANGKYGOITAPs" Relationship="Self.FK_DKGT_GT" FromRole="GOITAP" ToRole="DANGKYGOITAP" />
+  </EntityType>
+  <EntityType Name="HINHANH">
+    <Key>
+      <PropertyRef Name="MAHINH" />
+    </Key>
+    <Property Name="MAHINH" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MASP" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="URL" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ISMAIN" Type="Boolean" />
+    <NavigationProperty Name="SANPHAM" Relationship="Self.FK_HINHANH_SANPHAM" FromRole="HINHANH" ToRole="SANPHAM" />
+  </EntityType>
+  <EntityType Name="HOADON">
+    <Key>
+      <PropertyRef Name="MAHD" />
+    </Key>
+    <Property Name="MAHD" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MAKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="NGAYLAP" Type="DateTime" Nullable="false" />
+    <Property Name="TONGTIEN" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="THANHTIEN" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="GIAMGIA" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="FILE_PATH" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="SIGNATURE_PATH" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+    <Property Name="PUBLIC_KEY_USED" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="SIGNATURE_VERIFIED" Type="Boolean" />
+    <Property Name="CREATED_AT" Type="DateTime" />
+    <Property Name="VERIFIED_AT" Type="DateTime" />
+    <NavigationProperty Name="CHITIETHOADONs" Relationship="Self.FK_CT_HD" FromRole="HOADON" ToRole="CHITIETHOADON" />
+    <NavigationProperty Name="KHACHHANG" Relationship="Self.FK_HOADON_KH" FromRole="HOADON" ToRole="KHACHHANG" />
+  </EntityType>
+  <EntityType Name="KHACHHANG">
+    <Key>
+      <PropertyRef Name="MAKH" />
+    </Key>
+    <Property Name="MAKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TENKH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="NGAYSINH" Type="DateTime" />
+    <Property Name="SDT" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="EMAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MALOAIKH" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="GIOITINH" Type="String" MaxLength="60" FixedLength="false" Unicode="true" />
+    <Property Name="TENDANGNHAP" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+    <Property Name="MATKHAU" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="CHECKINs" Relationship="Self.FK_CHECKIN_KH" FromRole="KHACHHANG" ToRole="CHECKIN" />
+    <NavigationProperty Name="DANGKYGOITAPs" Relationship="Self.FK_DKGT_KH" FromRole="KHACHHANG" ToRole="DANGKYGOITAP" />
+    <NavigationProperty Name="DANGKYLOPs" Relationship="Self.FK_DKLOP_KH" FromRole="KHACHHANG" ToRole="DANGKYLOP" />
+    <NavigationProperty Name="DANGKYPTs" Relationship="Self.FK_DKPT_KH" FromRole="KHACHHANG" ToRole="DANGKYPT" />
+    <NavigationProperty Name="DIACHIs" Relationship="Self.FK_DIACHI_KHACHHANG" FromRole="KHACHHANG" ToRole="DIACHI" />
+    <NavigationProperty Name="HOADONs" Relationship="Self.FK_HOADON_KH" FromRole="KHACHHANG" ToRole="HOADON" />
+    <NavigationProperty Name="LOAIKHACHHANG" Relationship="Self.FK_KHACHHANG_LOAIKH" FromRole="KHACHHANG" ToRole="LOAIKHACHHANG" />
+    <NavigationProperty Name="LOGINHISTORies" Relationship="Self.FK_LOGIN_KHACHHANG" FromRole="KHACHHANG" ToRole="LOGINHISTORY" />
+  </EntityType>
+  <EntityType Name="LICHLOP">
+    <Key>
+      <PropertyRef Name="MALICHLOP" />
+    </Key>
+    <Property Name="MALICHLOP" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MALOP" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="MANV" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="NGAYHOC" Type="DateTime" Nullable="false" />
+    <Property Name="GIOBATDAU" Type="DateTime" Precision="6" Nullable="false" />
+    <Property Name="GIOKETTHUC" Type="DateTime" Precision="6" Nullable="false" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="LOPHOC" Relationship="Self.FK_LICHLOP_LOP" FromRole="LICHLOP" ToRole="LOPHOC" />
+    <NavigationProperty Name="NHANVIEN" Relationship="Self.FK_LICHLOP_NV" FromRole="LICHLOP" ToRole="NHANVIEN" />
+  </EntityType>
+  <EntityType Name="LICHTAPPT">
+    <Key>
+      <PropertyRef Name="MALICHPT" />
+    </Key>
+    <Property Name="MALICHPT" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MADKPT" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="NGAYTAP" Type="DateTime" Nullable="false" />
+    <Property Name="GIOBATDAU" Type="DateTime" Precision="6" Nullable="false" />
+    <Property Name="GIOKETTHUC" Type="DateTime" Precision="6" Nullable="false" />
+    <Property Name="TRANGTHAI" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="DANGKYPT" Relationship="Self.FK_LICHPT_DKPT" FromRole="LICHTAPPT" ToRole="DANGKYPT" />
+  </EntityType>
+  <EntityType Name="LOAIKHACHHANG">
+    <Key>
+      <PropertyRef Name="MALOAIKH" />
+    </Key>
+    <Property Name="MALOAIKH" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TENLOAI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MUCGIAM" Type="Decimal" Precision="5" Scale="2" />
+    <NavigationProperty Name="KHACHHANGs" Relationship="Self.FK_KHACHHANG_LOAIKH" FromRole="LOAIKHACHHANG" ToRole="KHACHHANG" />
+  </EntityType>
+  <EntityType Name="LOAISANPHAM">
+    <Key>
+      <PropertyRef Name="MALOAISP" />
+    </Key>
+    <Property Name="MALOAISP" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TENLOAISP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="SANPHAMs" Relationship="Self.FK_SP_LSP" FromRole="LOAISANPHAM" ToRole="SANPHAM" />
+  </EntityType>
+  <EntityType Name="LOGINHISTORY">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="USERID" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="IPADDRESS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="LOGINTIME" Type="DateTime" />
+    <Property Name="STATUS" Type="Boolean" />
+    <Property Name="OTPCODE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="OTPEXPIRE" Type="DateTime" />
+    <NavigationProperty Name="KHACHHANG" Relationship="Self.FK_LOGIN_KHACHHANG" FromRole="LOGINHISTORY" ToRole="KHACHHANG" />
+  </EntityType>
+  <EntityType Name="LOPHOC">
+    <Key>
+      <PropertyRef Name="MALOP" />
+    </Key>
+    <Property Name="MALOP" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TENLOP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MACM" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="HOCPHI" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+    <Property Name="NGAYBATDAU" Type="DateTime" Nullable="false" />
+    <Property Name="NGAYKETTHUC" Type="DateTime" Nullable="false" />
+    <Property Name="SOBUOI" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="SISOTOIDA" Type="Decimal" Precision="38" Scale="0" />
+    <NavigationProperty Name="CHITIETGIOHANGs" Relationship="Self.FK_GIOHANG_LOPHOC" FromRole="LOPHOC" ToRole="CHITIETGIOHANG" />
+    <NavigationProperty Name="CHUYENMON" Relationship="Self.FK_LOP_CM" FromRole="LOPHOC" ToRole="CHUYENMON" />
+    <NavigationProperty Name="DANGKYLOPs" Relationship="Self.FK_DKLOP_LOP" FromRole="LOPHOC" ToRole="DANGKYLOP" />
+    <NavigationProperty Name="LICHLOPs" Relationship="Self.FK_LICHLOP_LOP" FromRole="LOPHOC" ToRole="LICHLOP" />
+  </EntityType>
+  <EntityType Name="NHANVIEN">
+    <Key>
+      <PropertyRef Name="MANV" />
+    </Key>
+    <Property Name="MANV" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MACHUCVU" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="TENDANGNHAP" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+    <Property Name="MATKHAU" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+    <Property Name="GIOITINH" Type="String" MaxLength="60" FixedLength="false" Unicode="true" />
+    <Property Name="TENNV" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SDT" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="NGAYSINH" Type="DateTime" />
+    <Property Name="LUONG_ENC" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="LUONG_KEY" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CHUCVU" Relationship="Self.FK_NHANVIEN_CHUCVU" FromRole="NHANVIEN" ToRole="CHUCVU" />
+    <NavigationProperty Name="DANGKYPTs" Relationship="Self.FK_DKPT_NV" FromRole="NHANVIEN" ToRole="DANGKYPT" />
+    <NavigationProperty Name="LICHLOPs" Relationship="Self.FK_LICHLOP_NV" FromRole="NHANVIEN" ToRole="LICHLOP" />
+    <NavigationProperty Name="CHUYENMONs" Relationship="Self.NHANVIENCHUYENMON" FromRole="NHANVIEN" ToRole="CHUYENMON" />
+  </EntityType>
+  <EntityType Name="SANPHAM">
+    <Key>
+      <PropertyRef Name="MASP" />
+    </Key>
+    <Property Name="MASP" Type="Decimal" Precision="38" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TENSP" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MALOAISP" Type="Decimal" Precision="38" Scale="0" />
+    <Property Name="DONGIA" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+    <Property Name="SOLUONGTON" Type="Decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="GIAKHUYENMAI" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="HANG" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="XUATXU" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="BAOHANH" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MOTACHUNG" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+    <Property Name="MOTACHITIET" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CHITIETGIOHANGs" Relationship="Self.FK_GIOHANG_SANPHAM" FromRole="SANPHAM" ToRole="CHITIETGIOHANG" />
+    <NavigationProperty Name="CHITIETHOADONs" Relationship="Self.FK_CT_SP" FromRole="SANPHAM" ToRole="CHITIETHOADON" />
+    <NavigationProperty Name="HINHANHs" Relationship="Self.FK_HINHANH_SANPHAM" FromRole="SANPHAM" ToRole="HINHANH" />
+    <NavigationProperty Name="LOAISANPHAM" Relationship="Self.FK_SP_LSP" FromRole="SANPHAM" ToRole="LOAISANPHAM" />
+  </EntityType>
+  <Association Name="FK_CHECKIN_KH">
+    <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="1" />
+    <End Role="CHECKIN" Type="Self.CHECKIN" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KHACHHANG">
+        <PropertyRef Name="MAKH" />
+      </Principal>
+      <Dependent Role="CHECKIN">
+        <PropertyRef Name="MAKH" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GIOHANG_GOITAP">
+    <End Role="GOITAP" Type="Self.GOITAP" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CHITIETGIOHANG" Type="Self.CHITIETGIOHANG" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="GOITAP">
+        <PropertyRef Name="MAGOITAP" />
+      </Principal>
+      <Dependent Role="CHITIETGIOHANG">
+        <PropertyRef Name="MAGOITAP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GIOHANG_LOPHOC">
+    <End Role="LOPHOC" Type="Self.LOPHOC" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CHITIETGIOHANG" Type="Self.CHITIETGIOHANG" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LOPHOC">
+        <PropertyRef Name="MALOP" />
+      </Principal>
+      <Dependent Role="CHITIETGIOHANG">
+        <PropertyRef Name="MALOP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GIOHANG_SANPHAM">
+    <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CHITIETGIOHANG" Type="Self.CHITIETGIOHANG" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SANPHAM">
+        <PropertyRef Name="MASP" />
+      </Principal>
+      <Dependent Role="CHITIETGIOHANG">
+        <PropertyRef Name="MASP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CT_HD">
+    <End Role="HOADON" Type="Self.HOADON" Multiplicity="1" />
+    <End Role="CHITIETHOADON" Type="Self.CHITIETHOADON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="HOADON">
+        <PropertyRef Name="MAHD" />
+      </Principal>
+      <Dependent Role="CHITIETHOADON">
+        <PropertyRef Name="MAHD" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CT_HD_DKGT">
+    <End Role="DANGKYGOITAP" Type="Self.DANGKYGOITAP" Multiplicity="0..1" />
+    <End Role="CHITIETHOADON" Type="Self.CHITIETHOADON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DANGKYGOITAP">
+        <PropertyRef Name="MADKGT" />
+      </Principal>
+      <Dependent Role="CHITIETHOADON">
+        <PropertyRef Name="MADKGT" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CT_HD_DKLOP">
+    <End Role="DANGKYLOP" Type="Self.DANGKYLOP" Multiplicity="0..1" />
+    <End Role="CHITIETHOADON" Type="Self.CHITIETHOADON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DANGKYLOP">
+        <PropertyRef Name="MADKLOP" />
+      </Principal>
+      <Dependent Role="CHITIETHOADON">
+        <PropertyRef Name="MADKLOP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CT_HD_DKPT">
+    <End Role="DANGKYPT" Type="Self.DANGKYPT" Multiplicity="0..1" />
+    <End Role="CHITIETHOADON" Type="Self.CHITIETHOADON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DANGKYPT">
+        <PropertyRef Name="MADKPT" />
+      </Principal>
+      <Dependent Role="CHITIETHOADON">
+        <PropertyRef Name="MADKPT" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CT_SP">
+    <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="0..1" />
+    <End Role="CHITIETHOADON" Type="Self.CHITIETHOADON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SANPHAM">
+        <PropertyRef Name="MASP" />
+      </Principal>
+      <Dependent Role="CHITIETHOADON">
+        <PropertyRef Name="MASP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_NHANVIEN_CHUCVU">
+    <End Role="CHUCVU" Type="Self.CHUCVU" Multiplicity="0..1" />
+    <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CHUCVU">
+        <PropertyRef Name="MACHUCVU" />
+      </Principal>
+      <Dependent Role="NHANVIEN">
+        <PropertyRef Name="MACHUCVU" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LOP_CM">
+    <End Role="CHUYENMON" Type="Self.CHUYENMON" Multiplicity="1" />
+    <End Role="LOPHOC" Type="Self.LOPHOC" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CHUYENMON">
+        <PropertyRef Name="MACM" />
+      </Principal>
+      <Dependent Role="LOPHOC">
+        <PropertyRef Name="MACM" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DKGT_GT">
+    <End Role="GOITAP" Type="Self.GOITAP" Multiplicity="1" />
+    <End Role="DANGKYGOITAP" Type="Self.DANGKYGOITAP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="GOITAP">
+        <PropertyRef Name="MAGOITAP" />
+      </Principal>
+      <Dependent Role="DANGKYGOITAP">
+        <PropertyRef Name="MAGOITAP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DKGT_KH">
+    <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="1" />
+    <End Role="DANGKYGOITAP" Type="Self.DANGKYGOITAP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KHACHHANG">
+        <PropertyRef Name="MAKH" />
+      </Principal>
+      <Dependent Role="DANGKYGOITAP">
+        <PropertyRef Name="MAKH" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DKLOP_KH">
+    <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="1" />
+    <End Role="DANGKYLOP" Type="Self.DANGKYLOP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KHACHHANG">
+        <PropertyRef Name="MAKH" />
+      </Principal>
+      <Dependent Role="DANGKYLOP">
+        <PropertyRef Name="MAKH" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DKLOP_LOP">
+    <End Role="LOPHOC" Type="Self.LOPHOC" Multiplicity="1" />
+    <End Role="DANGKYLOP" Type="Self.DANGKYLOP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LOPHOC">
+        <PropertyRef Name="MALOP" />
+      </Principal>
+      <Dependent Role="DANGKYLOP">
+        <PropertyRef Name="MALOP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DKPT_KH">
+    <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="1" />
+    <End Role="DANGKYPT" Type="Self.DANGKYPT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KHACHHANG">
+        <PropertyRef Name="MAKH" />
+      </Principal>
+      <Dependent Role="DANGKYPT">
+        <PropertyRef Name="MAKH" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DKPT_NV">
+    <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="1" />
+    <End Role="DANGKYPT" Type="Self.DANGKYPT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NHANVIEN">
+        <PropertyRef Name="MANV" />
+      </Principal>
+      <Dependent Role="DANGKYPT">
+        <PropertyRef Name="MANV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LICHPT_DKPT">
+    <End Role="DANGKYPT" Type="Self.DANGKYPT" Multiplicity="1" />
+    <End Role="LICHTAPPT" Type="Self.LICHTAPPT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DANGKYPT">
+        <PropertyRef Name="MADKPT" />
+      </Principal>
+      <Dependent Role="LICHTAPPT">
+        <PropertyRef Name="MADKPT" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DIACHI_KHACHHANG">
+    <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="DIACHI" Type="Self.DIACHI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KHACHHANG">
+        <PropertyRef Name="MAKH" />
+      </Principal>
+      <Dependent Role="DIACHI">
+        <PropertyRef Name="MAKH" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_HINHANH_SANPHAM">
+    <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="HINHANH" Type="Self.HINHANH" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SANPHAM">
+        <PropertyRef Name="MASP" />
+      </Principal>
+      <Dependent Role="HINHANH">
+        <PropertyRef Name="MASP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_HOADON_KH">
+    <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="1" />
+    <End Role="HOADON" Type="Self.HOADON" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KHACHHANG">
+        <PropertyRef Name="MAKH" />
+      </Principal>
+      <Dependent Role="HOADON">
+        <PropertyRef Name="MAKH" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_KHACHHANG_LOAIKH">
+    <End Role="LOAIKHACHHANG" Type="Self.LOAIKHACHHANG" Multiplicity="0..1" />
+    <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LOAIKHACHHANG">
+        <PropertyRef Name="MALOAIKH" />
+      </Principal>
+      <Dependent Role="KHACHHANG">
+        <PropertyRef Name="MALOAIKH" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LOGIN_KHACHHANG">
+    <End Role="KHACHHANG" Type="Self.KHACHHANG" Multiplicity="1" />
+    <End Role="LOGINHISTORY" Type="Self.LOGINHISTORY" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KHACHHANG">
+        <PropertyRef Name="MAKH" />
+      </Principal>
+      <Dependent Role="LOGINHISTORY">
+        <PropertyRef Name="USERID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LICHLOP_LOP">
+    <End Role="LOPHOC" Type="Self.LOPHOC" Multiplicity="1" />
+    <End Role="LICHLOP" Type="Self.LICHLOP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LOPHOC">
+        <PropertyRef Name="MALOP" />
+      </Principal>
+      <Dependent Role="LICHLOP">
+        <PropertyRef Name="MALOP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LICHLOP_NV">
+    <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="1" />
+    <End Role="LICHLOP" Type="Self.LICHLOP" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NHANVIEN">
+        <PropertyRef Name="MANV" />
+      </Principal>
+      <Dependent Role="LICHLOP">
+        <PropertyRef Name="MANV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SP_LSP">
+    <End Role="LOAISANPHAM" Type="Self.LOAISANPHAM" Multiplicity="0..1" />
+    <End Role="SANPHAM" Type="Self.SANPHAM" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LOAISANPHAM">
+        <PropertyRef Name="MALOAISP" />
+      </Principal>
+      <Dependent Role="SANPHAM">
+        <PropertyRef Name="MALOAISP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="NHANVIENCHUYENMON">
+    <End Role="CHUYENMON" Type="Self.CHUYENMON" Multiplicity="*" />
+    <End Role="NHANVIEN" Type="Self.NHANVIEN" Multiplicity="*" />
+  </Association>
+  <EntityContainer Name="QL_PHONGGYMEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="CHECKINs" EntityType="Self.CHECKIN" />
+    <EntitySet Name="CHITIETGIOHANGs" EntityType="Self.CHITIETGIOHANG" />
+    <EntitySet Name="CHITIETHOADONs" EntityType="Self.CHITIETHOADON" />
+    <EntitySet Name="CHUCVUs" EntityType="Self.CHUCVU" />
+    <EntitySet Name="CHUYENMONs" EntityType="Self.CHUYENMON" />
+    <EntitySet Name="DANGKYGOITAPs" EntityType="Self.DANGKYGOITAP" />
+    <EntitySet Name="DANGKYLOPs" EntityType="Self.DANGKYLOP" />
+    <EntitySet Name="DANGKYPTs" EntityType="Self.DANGKYPT" />
+    <EntitySet Name="DIACHIs" EntityType="Self.DIACHI" />
+    <EntitySet Name="GOITAPs" EntityType="Self.GOITAP" />
+    <EntitySet Name="HINHANHs" EntityType="Self.HINHANH" />
+    <EntitySet Name="HOADONs" EntityType="Self.HOADON" />
+    <EntitySet Name="KHACHHANGs" EntityType="Self.KHACHHANG" />
+    <EntitySet Name="LICHLOPs" EntityType="Self.LICHLOP" />
+    <EntitySet Name="LICHTAPPTs" EntityType="Self.LICHTAPPT" />
+    <EntitySet Name="LOAIKHACHHANGs" EntityType="Self.LOAIKHACHHANG" />
+    <EntitySet Name="LOAISANPHAMs" EntityType="Self.LOAISANPHAM" />
+    <EntitySet Name="LOGINHISTORies" EntityType="Self.LOGINHISTORY" />
+    <EntitySet Name="LOPHOCs" EntityType="Self.LOPHOC" />
+    <EntitySet Name="NHANVIENs" EntityType="Self.NHANVIEN" />
+    <EntitySet Name="SANPHAMs" EntityType="Self.SANPHAM" />
+    <AssociationSet Name="FK_CHECKIN_KH" Association="Self.FK_CHECKIN_KH">
+      <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+      <End Role="CHECKIN" EntitySet="CHECKINs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GIOHANG_GOITAP" Association="Self.FK_GIOHANG_GOITAP">
+      <End Role="GOITAP" EntitySet="GOITAPs" />
+      <End Role="CHITIETGIOHANG" EntitySet="CHITIETGIOHANGs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GIOHANG_LOPHOC" Association="Self.FK_GIOHANG_LOPHOC">
+      <End Role="LOPHOC" EntitySet="LOPHOCs" />
+      <End Role="CHITIETGIOHANG" EntitySet="CHITIETGIOHANGs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GIOHANG_SANPHAM" Association="Self.FK_GIOHANG_SANPHAM">
+      <End Role="SANPHAM" EntitySet="SANPHAMs" />
+      <End Role="CHITIETGIOHANG" EntitySet="CHITIETGIOHANGs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CT_HD" Association="Self.FK_CT_HD">
+      <End Role="HOADON" EntitySet="HOADONs" />
+      <End Role="CHITIETHOADON" EntitySet="CHITIETHOADONs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CT_HD_DKGT" Association="Self.FK_CT_HD_DKGT">
+      <End Role="DANGKYGOITAP" EntitySet="DANGKYGOITAPs" />
+      <End Role="CHITIETHOADON" EntitySet="CHITIETHOADONs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CT_HD_DKLOP" Association="Self.FK_CT_HD_DKLOP">
+      <End Role="DANGKYLOP" EntitySet="DANGKYLOPs" />
+      <End Role="CHITIETHOADON" EntitySet="CHITIETHOADONs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CT_HD_DKPT" Association="Self.FK_CT_HD_DKPT">
+      <End Role="DANGKYPT" EntitySet="DANGKYPTs" />
+      <End Role="CHITIETHOADON" EntitySet="CHITIETHOADONs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CT_SP" Association="Self.FK_CT_SP">
+      <End Role="SANPHAM" EntitySet="SANPHAMs" />
+      <End Role="CHITIETHOADON" EntitySet="CHITIETHOADONs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_NHANVIEN_CHUCVU" Association="Self.FK_NHANVIEN_CHUCVU">
+      <End Role="CHUCVU" EntitySet="CHUCVUs" />
+      <End Role="NHANVIEN" EntitySet="NHANVIENs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LOP_CM" Association="Self.FK_LOP_CM">
+      <End Role="CHUYENMON" EntitySet="CHUYENMONs" />
+      <End Role="LOPHOC" EntitySet="LOPHOCs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DKGT_GT" Association="Self.FK_DKGT_GT">
+      <End Role="GOITAP" EntitySet="GOITAPs" />
+      <End Role="DANGKYGOITAP" EntitySet="DANGKYGOITAPs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DKGT_KH" Association="Self.FK_DKGT_KH">
+      <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+      <End Role="DANGKYGOITAP" EntitySet="DANGKYGOITAPs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DKLOP_KH" Association="Self.FK_DKLOP_KH">
+      <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+      <End Role="DANGKYLOP" EntitySet="DANGKYLOPs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DKLOP_LOP" Association="Self.FK_DKLOP_LOP">
+      <End Role="LOPHOC" EntitySet="LOPHOCs" />
+      <End Role="DANGKYLOP" EntitySet="DANGKYLOPs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DKPT_KH" Association="Self.FK_DKPT_KH">
+      <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+      <End Role="DANGKYPT" EntitySet="DANGKYPTs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DKPT_NV" Association="Self.FK_DKPT_NV">
+      <End Role="NHANVIEN" EntitySet="NHANVIENs" />
+      <End Role="DANGKYPT" EntitySet="DANGKYPTs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LICHPT_DKPT" Association="Self.FK_LICHPT_DKPT">
+      <End Role="DANGKYPT" EntitySet="DANGKYPTs" />
+      <End Role="LICHTAPPT" EntitySet="LICHTAPPTs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DIACHI_KHACHHANG" Association="Self.FK_DIACHI_KHACHHANG">
+      <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+      <End Role="DIACHI" EntitySet="DIACHIs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_HINHANH_SANPHAM" Association="Self.FK_HINHANH_SANPHAM">
+      <End Role="SANPHAM" EntitySet="SANPHAMs" />
+      <End Role="HINHANH" EntitySet="HINHANHs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_HOADON_KH" Association="Self.FK_HOADON_KH">
+      <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+      <End Role="HOADON" EntitySet="HOADONs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_KHACHHANG_LOAIKH" Association="Self.FK_KHACHHANG_LOAIKH">
+      <End Role="LOAIKHACHHANG" EntitySet="LOAIKHACHHANGs" />
+      <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LOGIN_KHACHHANG" Association="Self.FK_LOGIN_KHACHHANG">
+      <End Role="KHACHHANG" EntitySet="KHACHHANGs" />
+      <End Role="LOGINHISTORY" EntitySet="LOGINHISTORies" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LICHLOP_LOP" Association="Self.FK_LICHLOP_LOP">
+      <End Role="LOPHOC" EntitySet="LOPHOCs" />
+      <End Role="LICHLOP" EntitySet="LICHLOPs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LICHLOP_NV" Association="Self.FK_LICHLOP_NV">
+      <End Role="NHANVIEN" EntitySet="NHANVIENs" />
+      <End Role="LICHLOP" EntitySet="LICHLOPs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SP_LSP" Association="Self.FK_SP_LSP">
+      <End Role="LOAISANPHAM" EntitySet="LOAISANPHAMs" />
+      <End Role="SANPHAM" EntitySet="SANPHAMs" />
+    </AssociationSet>
+    <AssociationSet Name="NHANVIENCHUYENMON" Association="Self.NHANVIENCHUYENMON">
+      <End Role="CHUYENMON" EntitySet="CHUYENMONs" />
+      <End Role="NHANVIEN" EntitySet="NHANVIENs" />
+    </AssociationSet>
+    <FunctionImport Name="GET_ORACLE_USERS" />
+    <FunctionImport Name="GET_RECENT_AUDIT_LOGS">
+      <Parameter Name="P_OWNER" Mode="In" Type="String" />
+      <Parameter Name="P_HOURS" Mode="In" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="GET_USER_SESSIONS">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="KILL_USER_SESSION">
+      <Parameter Name="P_SID" Mode="In" Type="Decimal" />
+      <Parameter Name="P_SERIAL" Mode="In" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="P_DECRYPTADDCIPHER">
+      <Parameter Name="STR" Mode="In" Type="String" />
+      <Parameter Name="K" Mode="In" Type="Decimal" />
+      <Parameter Name="RESULT" Mode="Out" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="P_DECRYPTMULCIPHER">
+      <Parameter Name="STR" Mode="In" Type="String" />
+      <Parameter Name="K" Mode="In" Type="Decimal" />
+      <Parameter Name="RESULT" Mode="Out" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="P_ENCRYPTADDCIPHER">
+      <Parameter Name="STR" Mode="In" Type="String" />
+      <Parameter Name="K" Mode="In" Type="Decimal" />
+      <Parameter Name="RESULT" Mode="Out" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="P_ENCRYPTMULCIPHER">
+      <Parameter Name="STR" Mode="In" Type="String" />
+      <Parameter Name="K" Mode="In" Type="Decimal" />
+      <Parameter Name="RESULT" Mode="Out" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_CHECKCHINE">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+      <Parameter Name="P_RESULT" Mode="Out" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="SP_CHECK_OTHER_MACHINE">
+      <Parameter Name="P_RESULT" Mode="Out" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="SP_CHECK_OWN_SESSION">
+      <Parameter Name="P_SID" Mode="Out" Type="Decimal" />
+      <Parameter Name="P_SERIAL" Mode="Out" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="SP_CHECK_SESSION_FULL">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+      <Parameter Name="P_SID" Mode="In" Type="Decimal" />
+      <Parameter Name="P_SERIAL" Mode="In" Type="Decimal" />
+      <Parameter Name="P_MAX_IDLE_SEC" Mode="In" Type="Decimal" />
+      <Parameter Name="P_STATUS_CODE" Mode="Out" Type="Decimal" />
+      <Parameter Name="P_MESSAGE" Mode="Out" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_CHECK_SESSION_STATUS">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+      <Parameter Name="P_SID" Mode="In" Type="Decimal" />
+      <Parameter Name="P_SERIAL" Mode="In" Type="Decimal" />
+      <Parameter Name="P_MAX_IDLE_SEC" Mode="In" Type="Decimal" />
+      <Parameter Name="P_STATUS_MSG" Mode="Out" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_CHECK_USER_SESSION">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+      <Parameter Name="P_SID" Mode="In" Type="Decimal" />
+      <Parameter Name="P_SERIAL" Mode="In" Type="Decimal" />
+      <Parameter Name="P_STATUS" Mode="Out" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="SP_CREATE_MANAGER_USER">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+      <Parameter Name="P_PASSWORD" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_CREATE_ROLE">
+      <Parameter Name="P_ROLE_NAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_DANGKYTAPTHU">
+      <Parameter Name="P_TENKH" Mode="In" Type="String" />
+      <Parameter Name="P_SDT" Mode="In" Type="String" />
+      <Parameter Name="P_EMAIL" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_DROP_USER">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_GET_AUDITED_TABLES" />
+    <FunctionImport Name="SP_GET_AUDIT_LOGS">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+      <Parameter Name="P_TABLE_NAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_GET_EXISTING_PRIVS">
+      <Parameter Name="P_TARGET" Mode="In" Type="String" />
+      <Parameter Name="P_TABLE_NAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_GET_METADATA" />
+    <FunctionImport Name="SP_GET_USERS_IN_ROLE">
+      <Parameter Name="P_ROLE_NAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_GRANT_PERMISSION">
+      <Parameter Name="P_USER_OR_ROLE" Mode="In" Type="String" />
+      <Parameter Name="P_TABLE_NAME" Mode="In" Type="String" />
+      <Parameter Name="P_PRIVILEGE" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_GRANT_ROLE_TO_USER">
+      <Parameter Name="P_USER_NAME" Mode="In" Type="String" />
+      <Parameter Name="P_ROLE_NAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_KHACHHANGDANGKY">
+      <Parameter Name="P_TENKH" Mode="In" Type="String" />
+      <Parameter Name="P_GIOITINH" Mode="In" Type="String" />
+      <Parameter Name="P_NGAYSINH" Mode="In" Type="DateTime" />
+      <Parameter Name="P_SDT" Mode="In" Type="String" />
+      <Parameter Name="P_EMAIL" Mode="In" Type="String" />
+      <Parameter Name="P_TENDANGNHAP" Mode="In" Type="String" />
+      <Parameter Name="P_MATKHAU" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_KHACHHANGLOGIN">
+      <Parameter Name="P_TENDANGNHAP" Mode="In" Type="String" />
+      <Parameter Name="P_MATKHAU" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_KHOIPHUCMATKHAU">
+      <Parameter Name="P_EMAIL" Mode="In" Type="String" />
+      <Parameter Name="P_MATKHAUMOI" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_LAYCHITIETHOADON">
+      <Parameter Name="P_MAHD" Mode="In" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="SP_LOCK_USER">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_LOGOUT_USER">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_MANAGE_SESSIONS">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+      <Parameter Name="P_MAX_SESSIONS" Mode="In" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="SP_RESOLVE_LOGIN_LIMIT">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_REVOKE_PERMISSION">
+      <Parameter Name="P_USER_OR_ROLE" Mode="In" Type="String" />
+      <Parameter Name="P_TABLE_NAME" Mode="In" Type="String" />
+      <Parameter Name="P_PRIVILEGE" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_REVOKE_ROLE_FROM_USER">
+      <Parameter Name="P_USER_NAME" Mode="In" Type="String" />
+      <Parameter Name="P_ROLE_NAME" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="SP_TEST_CONNECTION">
+      <Parameter Name="P_ALIVE" Mode="Out" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="SP_UNLOCK_USER">
+      <Parameter Name="P_USERNAME" Mode="In" Type="String" />
+    </FunctionImport>
+  </EntityContainer>
+</Schema>

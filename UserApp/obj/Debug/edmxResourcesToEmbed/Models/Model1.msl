@@ -1,0 +1,314 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="ModelStoreContainer" CdmEntityContainer="QL_PHONGGYMEntities">
+    <EntitySetMapping Name="CHECKINs">
+      <EntityTypeMapping TypeName="Model.CHECKIN">
+        <MappingFragment StoreEntitySet="CHECKIN">
+          <ScalarProperty Name="MACHECKIN" ColumnName="MACHECKIN" />
+          <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+          <ScalarProperty Name="THOIGIANVAO" ColumnName="THOIGIANVAO" />
+          <ScalarProperty Name="THOIGIANRA" ColumnName="THOIGIANRA" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHITIETGIOHANGs">
+      <EntityTypeMapping TypeName="Model.CHITIETGIOHANG">
+        <MappingFragment StoreEntitySet="CHITIETGIOHANG">
+          <ScalarProperty Name="MACHITIETGH" ColumnName="MACHITIETGH" />
+          <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+          <ScalarProperty Name="MASP" ColumnName="MASP" />
+          <ScalarProperty Name="MAGOITAP" ColumnName="MAGOITAP" />
+          <ScalarProperty Name="MALOP" ColumnName="MALOP" />
+          <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+          <ScalarProperty Name="DONGIA" ColumnName="DONGIA" />
+          <ScalarProperty Name="NGAYTHEM" ColumnName="NGAYTHEM" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHITIETHOADONs">
+      <EntityTypeMapping TypeName="Model.CHITIETHOADON">
+        <MappingFragment StoreEntitySet="CHITIETHOADON">
+          <ScalarProperty Name="MACTHD" ColumnName="MACTHD" />
+          <ScalarProperty Name="MAHD" ColumnName="MAHD" />
+          <ScalarProperty Name="MADKGT" ColumnName="MADKGT" />
+          <ScalarProperty Name="MADKPT" ColumnName="MADKPT" />
+          <ScalarProperty Name="MADKLOP" ColumnName="MADKLOP" />
+          <ScalarProperty Name="MASP" ColumnName="MASP" />
+          <ScalarProperty Name="SOLUONG" ColumnName="SOLUONG" />
+          <ScalarProperty Name="DONGIA" ColumnName="DONGIA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHUCVUs">
+      <EntityTypeMapping TypeName="Model.CHUCVU">
+        <MappingFragment StoreEntitySet="CHUCVU">
+          <ScalarProperty Name="MACHUCVU" ColumnName="MACHUCVU" />
+          <ScalarProperty Name="TENCHUCVU" ColumnName="TENCHUCVU" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CHUYENMONs">
+      <EntityTypeMapping TypeName="Model.CHUYENMON">
+        <MappingFragment StoreEntitySet="CHUYENMON">
+          <ScalarProperty Name="MACM" ColumnName="MACM" />
+          <ScalarProperty Name="TENCHUYENMON" ColumnName="TENCHUYENMON" />
+          <ScalarProperty Name="MOTA" ColumnName="MOTA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DANGKYGOITAPs">
+      <EntityTypeMapping TypeName="Model.DANGKYGOITAP">
+        <MappingFragment StoreEntitySet="DANGKYGOITAP">
+          <ScalarProperty Name="MADKGT" ColumnName="MADKGT" />
+          <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+          <ScalarProperty Name="MAGOITAP" ColumnName="MAGOITAP" />
+          <ScalarProperty Name="NGAYDANGKY" ColumnName="NGAYDANGKY" />
+          <ScalarProperty Name="NGAYBATDAU" ColumnName="NGAYBATDAU" />
+          <ScalarProperty Name="NGAYKETTHUC" ColumnName="NGAYKETTHUC" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DANGKYLOPs">
+      <EntityTypeMapping TypeName="Model.DANGKYLOP">
+        <MappingFragment StoreEntitySet="DANGKYLOP">
+          <ScalarProperty Name="MADKLOP" ColumnName="MADKLOP" />
+          <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+          <ScalarProperty Name="MALOP" ColumnName="MALOP" />
+          <ScalarProperty Name="NGAYDANGKY" ColumnName="NGAYDANGKY" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DANGKYPTs">
+      <EntityTypeMapping TypeName="Model.DANGKYPT">
+        <MappingFragment StoreEntitySet="DANGKYPT">
+          <ScalarProperty Name="MADKPT" ColumnName="MADKPT" />
+          <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+          <ScalarProperty Name="MANV" ColumnName="MANV" />
+          <ScalarProperty Name="SOBUOI" ColumnName="SOBUOI" />
+          <ScalarProperty Name="GIAMOIBUOI" ColumnName="GIAMOIBUOI" />
+          <ScalarProperty Name="NGAYDANGKY" ColumnName="NGAYDANGKY" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DIACHIs">
+      <EntityTypeMapping TypeName="Model.DIACHI">
+        <MappingFragment StoreEntitySet="DIACHI">
+          <ScalarProperty Name="MADC" ColumnName="MADC" />
+          <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+          <ScalarProperty Name="TINHTHANHPHO" ColumnName="TINHTHANHPHO" />
+          <ScalarProperty Name="QUANHUYEN" ColumnName="QUANHUYEN" />
+          <ScalarProperty Name="PHUONGXA" ColumnName="PHUONGXA" />
+          <ScalarProperty Name="DIACHICUTHE" ColumnName="DIACHICUTHE" />
+          <ScalarProperty Name="LADIACHIMACDINH" ColumnName="LADIACHIMACDINH" />
+          <ScalarProperty Name="NGAYTHEM" ColumnName="NGAYTHEM" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GOITAPs">
+      <EntityTypeMapping TypeName="Model.GOITAP">
+        <MappingFragment StoreEntitySet="GOITAP">
+          <ScalarProperty Name="MAGOITAP" ColumnName="MAGOITAP" />
+          <ScalarProperty Name="TENGOI" ColumnName="TENGOI" />
+          <ScalarProperty Name="THOIHAN" ColumnName="THOIHAN" />
+          <ScalarProperty Name="GIA" ColumnName="GIA" />
+          <ScalarProperty Name="MOTA" ColumnName="MOTA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HINHANHs">
+      <EntityTypeMapping TypeName="Model.HINHANH">
+        <MappingFragment StoreEntitySet="HINHANH">
+          <ScalarProperty Name="MAHINH" ColumnName="MAHINH" />
+          <ScalarProperty Name="MASP" ColumnName="MASP" />
+          <ScalarProperty Name="URL" ColumnName="URL" />
+          <ScalarProperty Name="ISMAIN" ColumnName="ISMAIN" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HOADONs">
+      <EntityTypeMapping TypeName="Model.HOADON">
+        <MappingFragment StoreEntitySet="HOADON">
+          <ScalarProperty Name="MAHD" ColumnName="MAHD" />
+          <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+          <ScalarProperty Name="NGAYLAP" ColumnName="NGAYLAP" />
+          <ScalarProperty Name="TONGTIEN" ColumnName="TONGTIEN" />
+          <ScalarProperty Name="THANHTIEN" ColumnName="THANHTIEN" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+          <ScalarProperty Name="GIAMGIA" ColumnName="GIAMGIA" />
+          <ScalarProperty Name="FILE_PATH" ColumnName="FILE_PATH" />
+          <ScalarProperty Name="SIGNATURE_PATH" ColumnName="SIGNATURE_PATH" />
+          <ScalarProperty Name="PUBLIC_KEY_USED" ColumnName="PUBLIC_KEY_USED" />
+          <ScalarProperty Name="SIGNATURE_VERIFIED" ColumnName="SIGNATURE_VERIFIED" />
+          <ScalarProperty Name="CREATED_AT" ColumnName="CREATED_AT" />
+          <ScalarProperty Name="VERIFIED_AT" ColumnName="VERIFIED_AT" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KHACHHANGs">
+      <EntityTypeMapping TypeName="Model.KHACHHANG">
+        <MappingFragment StoreEntitySet="KHACHHANG">
+          <ScalarProperty Name="MAKH" ColumnName="MAKH" />
+          <ScalarProperty Name="TENKH" ColumnName="TENKH" />
+          <ScalarProperty Name="NGAYSINH" ColumnName="NGAYSINH" />
+          <ScalarProperty Name="SDT" ColumnName="SDT" />
+          <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+          <ScalarProperty Name="MALOAIKH" ColumnName="MALOAIKH" />
+          <ScalarProperty Name="GIOITINH" ColumnName="GIOITINH" />
+          <ScalarProperty Name="TENDANGNHAP" ColumnName="TENDANGNHAP" />
+          <ScalarProperty Name="MATKHAU" ColumnName="MATKHAU" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LICHLOPs">
+      <EntityTypeMapping TypeName="Model.LICHLOP">
+        <MappingFragment StoreEntitySet="LICHLOP">
+          <ScalarProperty Name="MALICHLOP" ColumnName="MALICHLOP" />
+          <ScalarProperty Name="MALOP" ColumnName="MALOP" />
+          <ScalarProperty Name="MANV" ColumnName="MANV" />
+          <ScalarProperty Name="NGAYHOC" ColumnName="NGAYHOC" />
+          <ScalarProperty Name="GIOBATDAU" ColumnName="GIOBATDAU" />
+          <ScalarProperty Name="GIOKETTHUC" ColumnName="GIOKETTHUC" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LICHTAPPTs">
+      <EntityTypeMapping TypeName="Model.LICHTAPPT">
+        <MappingFragment StoreEntitySet="LICHTAPPT">
+          <ScalarProperty Name="MALICHPT" ColumnName="MALICHPT" />
+          <ScalarProperty Name="MADKPT" ColumnName="MADKPT" />
+          <ScalarProperty Name="NGAYTAP" ColumnName="NGAYTAP" />
+          <ScalarProperty Name="GIOBATDAU" ColumnName="GIOBATDAU" />
+          <ScalarProperty Name="GIOKETTHUC" ColumnName="GIOKETTHUC" />
+          <ScalarProperty Name="TRANGTHAI" ColumnName="TRANGTHAI" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LOAIKHACHHANGs">
+      <EntityTypeMapping TypeName="Model.LOAIKHACHHANG">
+        <MappingFragment StoreEntitySet="LOAIKHACHHANG">
+          <ScalarProperty Name="MALOAIKH" ColumnName="MALOAIKH" />
+          <ScalarProperty Name="TENLOAI" ColumnName="TENLOAI" />
+          <ScalarProperty Name="MUCGIAM" ColumnName="MUCGIAM" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LOAISANPHAMs">
+      <EntityTypeMapping TypeName="Model.LOAISANPHAM">
+        <MappingFragment StoreEntitySet="LOAISANPHAM">
+          <ScalarProperty Name="MALOAISP" ColumnName="MALOAISP" />
+          <ScalarProperty Name="TENLOAISP" ColumnName="TENLOAISP" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LOGINHISTORies">
+      <EntityTypeMapping TypeName="Model.LOGINHISTORY">
+        <MappingFragment StoreEntitySet="LOGINHISTORY">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="USERID" ColumnName="USERID" />
+          <ScalarProperty Name="IPADDRESS" ColumnName="IPADDRESS" />
+          <ScalarProperty Name="LOGINTIME" ColumnName="LOGINTIME" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="OTPCODE" ColumnName="OTPCODE" />
+          <ScalarProperty Name="OTPEXPIRE" ColumnName="OTPEXPIRE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LOPHOCs">
+      <EntityTypeMapping TypeName="Model.LOPHOC">
+        <MappingFragment StoreEntitySet="LOPHOC">
+          <ScalarProperty Name="MALOP" ColumnName="MALOP" />
+          <ScalarProperty Name="TENLOP" ColumnName="TENLOP" />
+          <ScalarProperty Name="MACM" ColumnName="MACM" />
+          <ScalarProperty Name="HOCPHI" ColumnName="HOCPHI" />
+          <ScalarProperty Name="NGAYBATDAU" ColumnName="NGAYBATDAU" />
+          <ScalarProperty Name="NGAYKETTHUC" ColumnName="NGAYKETTHUC" />
+          <ScalarProperty Name="SOBUOI" ColumnName="SOBUOI" />
+          <ScalarProperty Name="SISOTOIDA" ColumnName="SISOTOIDA" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NHANVIENs">
+      <EntityTypeMapping TypeName="Model.NHANVIEN">
+        <MappingFragment StoreEntitySet="NHANVIEN">
+          <ScalarProperty Name="MANV" ColumnName="MANV" />
+          <ScalarProperty Name="MACHUCVU" ColumnName="MACHUCVU" />
+          <ScalarProperty Name="TENDANGNHAP" ColumnName="TENDANGNHAP" />
+          <ScalarProperty Name="MATKHAU" ColumnName="MATKHAU" />
+          <ScalarProperty Name="GIOITINH" ColumnName="GIOITINH" />
+          <ScalarProperty Name="TENNV" ColumnName="TENNV" />
+          <ScalarProperty Name="SDT" ColumnName="SDT" />
+          <ScalarProperty Name="NGAYSINH" ColumnName="NGAYSINH" />
+          <ScalarProperty Name="LUONG_ENC" ColumnName="LUONG_ENC" />
+          <ScalarProperty Name="LUONG_KEY" ColumnName="LUONG_KEY" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SANPHAMs">
+      <EntityTypeMapping TypeName="Model.SANPHAM">
+        <MappingFragment StoreEntitySet="SANPHAM">
+          <ScalarProperty Name="MASP" ColumnName="MASP" />
+          <ScalarProperty Name="TENSP" ColumnName="TENSP" />
+          <ScalarProperty Name="MALOAISP" ColumnName="MALOAISP" />
+          <ScalarProperty Name="DONGIA" ColumnName="DONGIA" />
+          <ScalarProperty Name="SOLUONGTON" ColumnName="SOLUONGTON" />
+          <ScalarProperty Name="GIAKHUYENMAI" ColumnName="GIAKHUYENMAI" />
+          <ScalarProperty Name="HANG" ColumnName="HANG" />
+          <ScalarProperty Name="XUATXU" ColumnName="XUATXU" />
+          <ScalarProperty Name="BAOHANH" ColumnName="BAOHANH" />
+          <ScalarProperty Name="MOTACHUNG" ColumnName="MOTACHUNG" />
+          <ScalarProperty Name="MOTACHITIET" ColumnName="MOTACHITIET" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="NHANVIENCHUYENMON" TypeName="Model.NHANVIENCHUYENMON" StoreEntitySet="NHANVIENCHUYENMON">
+      <EndProperty Name="CHUYENMON">
+        <ScalarProperty Name="MACM" ColumnName="MACM" />
+      </EndProperty>
+      <EndProperty Name="NHANVIEN">
+        <ScalarProperty Name="MANV" ColumnName="MANV" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <FunctionImportMapping FunctionImportName="GET_ORACLE_USERS" FunctionName="Model.Store.GET_ORACLE_USERS" />
+    <FunctionImportMapping FunctionImportName="GET_RECENT_AUDIT_LOGS" FunctionName="Model.Store.GET_RECENT_AUDIT_LOGS" />
+    <FunctionImportMapping FunctionImportName="GET_USER_SESSIONS" FunctionName="Model.Store.GET_USER_SESSIONS" />
+    <FunctionImportMapping FunctionImportName="KILL_USER_SESSION" FunctionName="Model.Store.KILL_USER_SESSION" />
+    <FunctionImportMapping FunctionImportName="P_DECRYPTADDCIPHER" FunctionName="Model.Store.P_DECRYPTADDCIPHER" />
+    <FunctionImportMapping FunctionImportName="P_DECRYPTMULCIPHER" FunctionName="Model.Store.P_DECRYPTMULCIPHER" />
+    <FunctionImportMapping FunctionImportName="P_ENCRYPTADDCIPHER" FunctionName="Model.Store.P_ENCRYPTADDCIPHER" />
+    <FunctionImportMapping FunctionImportName="P_ENCRYPTMULCIPHER" FunctionName="Model.Store.P_ENCRYPTMULCIPHER" />
+    <FunctionImportMapping FunctionImportName="SP_CHECKCHINE" FunctionName="Model.Store.SP_CHECKCHINE" />
+    <FunctionImportMapping FunctionImportName="SP_CHECK_OTHER_MACHINE" FunctionName="Model.Store.SP_CHECK_OTHER_MACHINE" />
+    <FunctionImportMapping FunctionImportName="SP_CHECK_OWN_SESSION" FunctionName="Model.Store.SP_CHECK_OWN_SESSION" />
+    <FunctionImportMapping FunctionImportName="SP_CHECK_SESSION_FULL" FunctionName="Model.Store.SP_CHECK_SESSION_FULL" />
+    <FunctionImportMapping FunctionImportName="SP_CHECK_SESSION_STATUS" FunctionName="Model.Store.SP_CHECK_SESSION_STATUS" />
+    <FunctionImportMapping FunctionImportName="SP_CHECK_USER_SESSION" FunctionName="Model.Store.SP_CHECK_USER_SESSION" />
+    <FunctionImportMapping FunctionImportName="SP_CREATE_MANAGER_USER" FunctionName="Model.Store.SP_CREATE_MANAGER_USER" />
+    <FunctionImportMapping FunctionImportName="SP_CREATE_ROLE" FunctionName="Model.Store.SP_CREATE_ROLE" />
+    <FunctionImportMapping FunctionImportName="SP_DANGKYTAPTHU" FunctionName="Model.Store.SP_DANGKYTAPTHU" />
+    <FunctionImportMapping FunctionImportName="SP_DROP_USER" FunctionName="Model.Store.SP_DROP_USER" />
+    <FunctionImportMapping FunctionImportName="SP_GET_AUDITED_TABLES" FunctionName="Model.Store.SP_GET_AUDITED_TABLES" />
+    <FunctionImportMapping FunctionImportName="SP_GET_AUDIT_LOGS" FunctionName="Model.Store.SP_GET_AUDIT_LOGS" />
+    <FunctionImportMapping FunctionImportName="SP_GET_EXISTING_PRIVS" FunctionName="Model.Store.SP_GET_EXISTING_PRIVS" />
+    <FunctionImportMapping FunctionImportName="SP_GET_METADATA" FunctionName="Model.Store.SP_GET_METADATA" />
+    <FunctionImportMapping FunctionImportName="SP_GET_USERS_IN_ROLE" FunctionName="Model.Store.SP_GET_USERS_IN_ROLE" />
+    <FunctionImportMapping FunctionImportName="SP_GRANT_PERMISSION" FunctionName="Model.Store.SP_GRANT_PERMISSION" />
+    <FunctionImportMapping FunctionImportName="SP_GRANT_ROLE_TO_USER" FunctionName="Model.Store.SP_GRANT_ROLE_TO_USER" />
+    <FunctionImportMapping FunctionImportName="SP_KHACHHANGDANGKY" FunctionName="Model.Store.SP_KHACHHANGDANGKY" />
+    <FunctionImportMapping FunctionImportName="SP_KHACHHANGLOGIN" FunctionName="Model.Store.SP_KHACHHANGLOGIN" />
+    <FunctionImportMapping FunctionImportName="SP_KHOIPHUCMATKHAU" FunctionName="Model.Store.SP_KHOIPHUCMATKHAU" />
+    <FunctionImportMapping FunctionImportName="SP_LAYCHITIETHOADON" FunctionName="Model.Store.SP_LAYCHITIETHOADON" />
+    <FunctionImportMapping FunctionImportName="SP_LOCK_USER" FunctionName="Model.Store.SP_LOCK_USER" />
+    <FunctionImportMapping FunctionImportName="SP_LOGOUT_USER" FunctionName="Model.Store.SP_LOGOUT_USER" />
+    <FunctionImportMapping FunctionImportName="SP_MANAGE_SESSIONS" FunctionName="Model.Store.SP_MANAGE_SESSIONS" />
+    <FunctionImportMapping FunctionImportName="SP_RESOLVE_LOGIN_LIMIT" FunctionName="Model.Store.SP_RESOLVE_LOGIN_LIMIT" />
+    <FunctionImportMapping FunctionImportName="SP_REVOKE_PERMISSION" FunctionName="Model.Store.SP_REVOKE_PERMISSION" />
+    <FunctionImportMapping FunctionImportName="SP_REVOKE_ROLE_FROM_USER" FunctionName="Model.Store.SP_REVOKE_ROLE_FROM_USER" />
+    <FunctionImportMapping FunctionImportName="SP_TEST_CONNECTION" FunctionName="Model.Store.SP_TEST_CONNECTION" />
+    <FunctionImportMapping FunctionImportName="SP_UNLOCK_USER" FunctionName="Model.Store.SP_UNLOCK_USER" />
+  </EntityContainerMapping>
+</Mapping>
